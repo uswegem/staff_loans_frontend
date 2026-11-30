@@ -12,7 +12,7 @@ describe('facility card specifications', () => {
       ['Minimum Amount', 'TZS 500,000'],
       ['Term (Months)', '6–60'],
       ['Processing Fee', '1%'],
-      ['Insurance', '0.6% p.a.'],
+      ['Insurance', '0.6% one-off'],
     ]);
     expect(facilitySpecs(product, PRICING)[0].strong).toBe(true);
   });
@@ -21,7 +21,7 @@ describe('facility card specifications', () => {
     const rows = facilitySpecs({ ...product, maxAmount: 300000000, minTenor: 12, maxTenor: 120 }, { ...PRICING, interestBps: 650, insuranceBps: 75 });
     expect(table(rows)[0]).toEqual(['Maximum Amount', 'TZS 300,000,000']);
     expect(table(rows)[2]).toEqual(['Term (Months)', '12–120']);
-    expect(table(rows)[4]).toEqual(['Insurance', '0.75% p.a.']);
+    expect(table(rows)[4]).toEqual(['Insurance', '0.75% one-off']);
   });
 
   it('shows one value for a fixed tenor', () => {
@@ -37,7 +37,7 @@ describe('facility card specifications', () => {
   });
 
   it('keeps configured zeros and leaves out what is not configured', () => {
-    expect(table(facilitySpecs(product, { interestBps: 600, processingFeeBps: 0, insuranceBps: 0 })).slice(3)).toEqual([['Processing Fee', '0%'], ['Insurance', '0% p.a.']]);
+    expect(table(facilitySpecs(product, { interestBps: 600, processingFeeBps: 0, insuranceBps: 0 })).slice(3)).toEqual([['Processing Fee', '0%'], ['Insurance', '0% one-off']]);
     expect(facilitySpecs(product, {}).map((r) => r.key)).toEqual(['max', 'min', 'term']);
     expect(facilitySpecs(product, null).map((r) => r.key)).toEqual(['max', 'min', 'term']);
     expect(facilitySpecs({ name: 'Odd', maxAmount: 'abc', minAmount: NaN }, { insuranceBps: '60' })).toEqual([]);

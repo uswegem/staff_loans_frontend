@@ -11,7 +11,7 @@ const RATES = [
   ['affordabilityBps', 'Instalment limit, of adjusted net pay'],
   ['processingFeeBps', 'Processing fee, new loan'],
   ['processingFeeTopUpBps', 'Processing fee, top-up'],
-  ['insuranceBps', 'Insurance a year, pro-rata, one-off'],
+  ['insuranceBps', "Insurance (one-off, % of loan amount, 12 months' cover)"],
   ['pensionBps', 'Pension, of basic salary'],
 ];
 

@@ -1,6 +1,14 @@
 # Changelog
 
 
+
+## Unreleased – one-off insurance; unused insurance on a top-up (D-117)
+
+- Insurance is one premium, a percentage of the loan amount, covering 12 months from disbursement. Labels: "Insurance (one-off, % of loan amount, 12 months' cover)" on Products and pricing; "0.6% one-off" on the facility cards; "Insurance (0.6% once, 12 months' cover)" in the calculator. The calculator copy is regenerated from the API's (`npm run calc:sync`).
+- Top-up of a Staff Loans loan: the apply summary shows the unused insurance taken off the settlement, "estimate; fixed when you sign", with the months left; reviewers see the fixed figure.
+- Top-up of a loan from before Staff Loans: the API's note (English or Swahili) instead of a refund.
+- Disbursement dialog for a top-up: outstanding balance (or "Confirm in core banking"), less unused insurance, settlement payable, fees deducted, net amount to credit, and the note where it applies.
+- English and Swahili for every new text.
 ## Unreleased – CEO cover (D-116)
 
 - New page People and Culture → **CEO cover** (`/ceo-cover`, `delegation.ceoCover`): the current cover (delegate, dates, reason, who set it, End cover with a confirmation), scheduled covers, a **Set CEO cover** form (search among the members of management the API allows, from and until with the 30-day limit, required reason) and the history of the last 50 covers.

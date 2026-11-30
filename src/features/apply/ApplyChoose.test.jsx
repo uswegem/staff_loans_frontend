@@ -115,7 +115,7 @@ describe('Apply: loan cards', () => {
       ['Minimum Amount', 'TZS 500,000'],
       ['Term (Months)', '6–120'],
       ['Processing Fee', '1%'],
-      ['Insurance', '0.6% p.a.'],
+      ['Insurance', '0.6% one-off'],
     ]);
     expect(within(pl).getByText('Your maximum eligibility is calculated after payslip upload.')).toBeInTheDocument();
     // Nothing old or duplicated: no description, subheading, separate rate or tenure rows, cue.

@@ -1730,6 +1730,22 @@ const SW = {
   "Payslip and salary details are not shown to the CEO cover.": "Hati ya mshahara na taarifa za mshahara hazionyeshwi kwa anayekaimu nafasi ya Mkurugenzi Mtendaji.",
   "on behalf of the CEO (cover set by {name})": "kwa niaba ya Mkurugenzi Mtendaji (ukaimu umewekwa na {name})",
   "You are approving on behalf of the CEO until {date}. Pay details are hidden.": "Unaidhinisha kwa niaba ya Mkurugenzi Mtendaji hadi {date}. Taarifa za mshahara zimefichwa.",
+  // ---------- D-117: one-off insurance, unused insurance on a top-up ----------
+  "Insurance (one-off, % of loan amount, 12 months' cover)": "Bima (mara moja, % ya kiasi cha mkopo, kinga ya miezi 12)",
+  "Unused insurance refunded": "Bima ambayo haijatumika iliyorejeshwa",
+  "estimate; fixed when you sign": "makadirio; yanathibitishwa unaposaini",
+  "Outstanding balance": "Salio la mkopo",
+  "Less unused insurance": "Ukiondoa bima ambayo haijatumika",
+  "Settlement payable": "Kiasi cha kumaliza mkopo",
+  "{n} of 12 months left on the previous premium of {premium}.": "Miezi {n} kati ya 12 imebaki kwenye bima ya awali ya {premium}.",
+  "Insurance ({rate} once, 12 months' cover)": "Bima ({rate} mara moja, kinga ya miezi 12)",
+  "{rate} one-off": "{rate} mara moja",
+  "Confirm in core banking": "Thibitisha kwenye mfumo mkuu wa benki",
+  "The confirmed balance less the unused insurance": "Salio lililothibitishwa ukiondoa bima ambayo haijatumika",
+  "Fees deducted": "Ada zinazokatwa",
+  "Net amount to credit": "Kiasi halisi cha kuweka",
+  "Note": "Maelezo",
+  "Unused insurance": "Bima ambayo haijatumika",
 };
 
 export default SW;

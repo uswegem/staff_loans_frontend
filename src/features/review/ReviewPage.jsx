@@ -5,6 +5,7 @@
 // An Auditor's full view leaves out the payslip and salary details (D-102).
 
 import { useEffect, useState } from 'react';
+import TopUpInsurance from '../../components/TopUpInsurance';
 import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Alert, AlertTitle, Button, Card, CardContent, Chip, Link } from '@mui/material';
 import { reviewApi } from '../../api/review';
@@ -179,6 +180,8 @@ function FullReview({ app, onDone, onError }) {
               {app.product.fields.map((f) => [<dt key={`t${f.key}`}>{f.label}</dt>, <dd key={`d${f.key}`}>{f.type === 'money' ? formatTzs(app.productFields[f.key]) : String(app.productFields[f.key] ?? '—')}</dd>])}
               <dt>{t('Repayment')}</dt><dd>{t('Salary deduction')}</dd>
               {app.topUp?.on && (<><dt>{t('Top-up of')}</dt><dd>{[app.topUp.payslipLine?.label && `${app.topUp.payslipLine.label}, ${t('{amount} a month', { amount: formatTzs(app.topUp.payslipLine.amount) })}`, app.topUp.loanRef].filter(Boolean).join('; ') || '—'}</dd></>)}
+              {/* D-117: unused insurance of the loan settled, fixed at signing; note for a loan from before Staff Loans. */}
+              {app.topUp?.on && app.topUpSettlement && (<><dt>{t('Unused insurance')}</dt><dd><TopUpInsurance s={app.topUpSettlement} /></dd></>)}
               {app.probation.onProbation && (<><dt>{t('Probation reason')}</dt><dd>{app.probation.reason}</dd></>)}
             </dl>
             {app.recommended && <Alert severity="warning" sx={{ mt: 2 }}>{t('Credit Underwriting ({name}) recommended {amount} over {n} months', { name: app.recommended.by, amount: formatTzs(app.recommended.amount), n: app.recommended.tenor })}{app.recommended.reason ? `: ${app.recommended.reason}` : ''}.</Alert>}
