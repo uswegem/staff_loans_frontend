@@ -229,7 +229,7 @@ test('Room from the payslip on apply and review, in both languages and themes (D
     await topUp.uncheck();
     await daniel.getByText(m.lang === 'sw' ? /Jinsi kikomo chako/ : 'How your limit is worked out').click();
     await expect(daniel.getByText(m.lang === 'sw' ? 'Toa makato ya hati ya mshahara' : 'Less payslip deductions', { exact: true })).toBeVisible();
-    await expect(daniel.getByText(m.lang === 'sw' ? 'Toa mikopo ya Mikopo ya Wafanyakazi ambayo bado haijaonekana kwenye hati ya mshahara' : 'Less loans in this system not yet on the payslip')).toBeVisible();
+    await expect(daniel.getByText(m.lang === 'sw' ? 'Ukiondoa mikopo iliyo kwenye mfumo huu ambayo bado haijaonekana kwenye hati ya mshahara' : 'Less loans in this system not yet on the payslip')).toBeVisible();
     await expect(daniel.getByText('−220,000')).toBeVisible();
     await shot(daniel, `room-new-${m.lang}-${m.theme}`);
 
@@ -249,7 +249,7 @@ test('Room from the payslip on apply and review, in both languages and themes (D
     await openFromQueue(grace, 'SL-2026-00025');
     await choose(grace, m);
     await grace.getByText(m.lang === 'sw' ? 'Ukokotoaji hatua kwa hatua' : 'Step-by-step calculation').click();
-    await expect(grace.getByText(m.lang === 'sw' ? 'Nafasi: kiasi cha rejesho ambacho mwombaji anaweza kumudu' : 'Available each month: the instalment the applicant can afford')).toBeVisible();
+    await expect(grace.getByText(m.lang === 'sw' ? 'Kinachopatikana kila mwezi: rejesho ambalo mwombaji anaweza kumudu' : 'Available each month: the instalment the applicant can afford')).toBeVisible();
     await shot(grace, `room-review-${m.lang}-${m.theme}`);
     await grace.context().close();
   }
