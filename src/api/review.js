@@ -25,3 +25,11 @@ export const delegationApi = {
   create: (body) => data(api.post('/delegations', body)),
   end: (id) => data(api.post(`/delegations/${id}/end`)),
 };
+
+/** D-116: CEO cover, set by People and Culture (delegation.ceoCover). */
+export const ceoCoverApi = {
+  list: () => data(api.get('/delegations/ceo-cover')),
+  candidates: (q) => data(api.get('/delegations/ceo-cover/candidates', { params: { q } })),
+  create: (body) => data(api.post('/delegations/ceo-cover', body)),
+  end: (id) => data(api.post(`/delegations/ceo-cover/${id}/end`)),
+};

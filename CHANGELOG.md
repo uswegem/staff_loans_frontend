@@ -1,5 +1,12 @@
 # Changelog
 
+
+## Unreleased – CEO cover (D-116)
+
+- New page People and Culture → **CEO cover** (`/ceo-cover`, `delegation.ceoCover`): the current cover (delegate, dates, reason, who set it, End cover with a confirmation), scheduled covers, a **Set CEO cover** form (search among the members of management the API allows, from and until with the 30-day limit, required reason) and the history of the last 50 covers.
+- The CEO's Delegations page shows a cover People and Culture set, read-only, with **End cover**; a delegate sees "CEO cover for <CEO>, pay details hidden".
+- A cover reviewing sees the banner "You are approving on behalf of the CEO until <date>. Pay details are hidden." and no payslip or pay figures (the API leaves them out). The history reads "<name>, on behalf of the CEO (cover set by <officer>)".
+- English and Swahili for every new text.
 ## Unreleased – long button labels wrap
 
 - The decision button ("Recommend approval and send to People and Culture", longer in Swahili) and other long action buttons (Mark as disbursed, accept or decline revised terms, Save delegation, the apply wizard's continue and sign buttons) wrap inside the button instead of spilling out. The decision panel's footer keeps its full height. Other buttons stay on one line.

@@ -31,6 +31,7 @@ export const NAV = [
     items: [
       { to: '/staff', label: 'Staff records', any: ['staff.view', 'staff.manage'] },
       { to: '/staff/dob-verifications', label: 'Date of birth checks', any: ['staff.verifyDob'] },
+      { to: '/ceo-cover', label: 'CEO cover', any: ['delegation.ceoCover'] },
     ],
   },
   {

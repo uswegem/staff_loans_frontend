@@ -102,7 +102,18 @@ export default function DelegationPage() {
           <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--line-2)' }}><h3>{t('Current and past')}</h3></div>
           <CardContent sx={{ p: 3, display: 'grid', gap: 2 }}>
             {data && !data.given.length && !data.received.length && <p className="muted small" style={{ margin: 0 }}>{t('No delegation set. Your reviews stay with you.')}</p>}
-            {data?.given.map((d) => (
+            {data?.given.map((d) => (d.kind === 'ceo_cover' ? (
+              // D-116: a CEO cover People and Culture set: read-only here; the CEO may end it.
+              <div key={d.id} style={{ borderBottom: '1px solid var(--line-2)', paddingBottom: 12 }} data-testid="ceo-cover">
+                <div className="row" style={{ justifyContent: 'space-between' }}>
+                  <b>{t('CEO cover: {name}', { name: d.delegate?.name })}</b>
+                  <Chip size="small" color={STATUS[d.status][1]} label={t(STATUS[d.status][0])} />
+                </div>
+                <p className="small" style={{ margin: '4px 0' }}>{t('{from} to {until}', { from: formatDate(d.from), until: formatDate(d.until) })}{d.reason ? `, ${d.reason}` : ''}</p>
+                <p className="xs muted" style={{ margin: '0 0 4px' }}>{t('Set by {name}. They approve on your behalf at the CEO stage without seeing pay details.', { name: d.setBy?.name || '—' })}</p>
+                {d.status !== 'ended' && <Button size="small" sx={{ color: 'var(--bad)' }} onClick={async () => { try { setError(null); await delegationApi.end(d.id); await load(); setToast(t('CEO cover ended.')); } catch (err) { setError(apiError(err).message); } }}>{t('End cover')}</Button>}
+              </div>
+            ) : (
               <div key={d.id} style={{ borderBottom: '1px solid var(--line-2)', paddingBottom: 12 }}>
                 <div className="row" style={{ justifyContent: 'space-between' }}>
                   <b>To {d.delegate?.name}</b>
@@ -111,10 +122,10 @@ export default function DelegationPage() {
                 <p className="small" style={{ margin: '4px 0' }}>{t('{from} to {until}', { from: formatDate(d.from), until: formatDate(d.until) })}{d.reason ? `, ${d.reason}` : ''}</p>
                 {d.status !== 'ended' && <Button size="small" sx={{ color: 'var(--bad)' }} onClick={async () => { try { setError(null); await delegationApi.end(d.id); await load(); setToast(t('Delegation ended.')); } catch (err) { setError(apiError(err).message); } }}>{t('End delegation')}</Button>}
               </div>
-            ))}
+            )))}
             {data?.received.map((d) => (
               <div key={d.id}>
-                <b>{t('Covering for {name}', { name: d.delegator?.name })}</b> <Chip size="small" color={STATUS[d.status][1]} label={t(STATUS[d.status][0])} />
+                <b>{d.kind === 'ceo_cover' ? t('CEO cover for {name}, pay details hidden', { name: d.delegator?.name }) : t('Covering for {name}', { name: d.delegator?.name })}</b> <Chip size="small" color={STATUS[d.status][1]} label={t(STATUS[d.status][0])} />
                 <p className="small" style={{ margin: '4px 0' }}>{t('{from} to {until}', { from: formatDate(d.from), until: formatDate(d.until) })}</p>
               </div>
             ))}

@@ -33,6 +33,7 @@ const StaffImportPage = lazy(() => import('./features/staff/StaffImportPage'));
 const QueuePage = lazy(() => import('./features/review/QueuePage'));
 const ReviewPage = lazy(() => import('./features/review/ReviewPage'));
 const DelegationPage = lazy(() => import('./features/review/DelegationPage'));
+const CeoCoverPage = lazy(() => import('./features/review/CeoCoverPage'));
 const DisbursementsPage = lazy(() => import('./features/disburse/DisbursementsPage'));
 const ReportsPage = lazy(() => import('./features/reports/ReportsPage'));
 const WorkflowPage = lazy(() => import('./features/admin/workflow/WorkflowPage'));
@@ -85,6 +86,7 @@ export default function App() {
           <Route path="queue" element={<QueuePage />} />
           <Route path="review/:id" element={<ReviewPage />} />
           <Route path="delegation" element={<RequirePermission any={['review.delegate']}><DelegationPage /></RequirePermission>} />
+          <Route path="ceo-cover" element={<RequirePermission any={['delegation.ceoCover']}><CeoCoverPage /></RequirePermission>} />
           <Route path="disburse" element={<RequirePermission any={['disb.confirm']}><DisbursementsPage /></RequirePermission>} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="reports" element={<RequirePermission any={['reports.view', 'admin.users', 'admin.roles', 'audit.view']}><ReportsPage /></RequirePermission>} />
