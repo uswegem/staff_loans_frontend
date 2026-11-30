@@ -212,7 +212,7 @@ function FullReview({ app, onDone, onError }) {
           {!q && app.affordability && (
             <Panel title={t('Affordability at submission')} action={fitsChip(t, app.affordability)}>
               <AffordabilitySummary a={app.affordability} />
-              {app.payHidden && <p className="xs muted" style={{ margin: '8px 0 0' }}>{t('Payslip and salary details are not shown to Auditors.')}</p>}
+              {app.payHidden && <p className="xs muted" style={{ margin: '8px 0 0' }}>{app.cover ? t('Payslip and salary details are not shown to the CEO cover.') : t('Payslip and salary details are not shown to Auditors.')}</p>}
               {app.checks.length > 0 && <Alert severity="error" sx={{ mt: 2 }}><AlertTitle>{t('Rule checks to note')}</AlertTitle><ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{app.checks.map((c) => <li key={c}>{c}</li>)}</ul></Alert>}
               {app.ruleFlags.map((f) => <Alert key={f} severity="warning" sx={{ mt: 1 }}>{t(f)}</Alert>)}
             </Panel>
@@ -278,7 +278,7 @@ function FullReview({ app, onDone, onError }) {
                     {h.againstRecommendation && <span className="tag" style={{ marginLeft: 6 }}>{t("Against Credit's recommendation")}</span>}
                     {h.superseded && <span className="tag" style={{ marginLeft: 6 }}>{t('Cancelled by a later return')}</span>}
                   </div>
-                  <div className={s.when}>{h.by}{h.onBehalfOf ? ` ${t('on behalf of {name}', { name: h.onBehalfOf })}` : ''}, {formatDateTime(h.at)}</div>
+                  <div className={s.when}>{h.by}{h.cover ? `, ${t('on behalf of the CEO (cover set by {name})', { name: h.cover.setBy || '—' })}` : h.onBehalfOf ? ` ${t('on behalf of {name}', { name: h.onBehalfOf })}` : ''}, {formatDateTime(h.at)}</div>
                   {h.comment && <div className={s.cmt}>{h.comment}</div>}
                 </li>
               ))}
@@ -344,6 +344,8 @@ export default function ReviewPage() {
     <>
       {notice && <Alert severity="success" sx={{ mb: 2 }} onClose={() => setNotice(null)}>{notice} {t('This is the next application waiting for you.')}</Alert>}
       {error && <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError(null)}>{error.message || error}</Alert>}
+      {/* D-116: a CEO cover approves on the CEO's behalf without pay details (the API leaves them out). */}
+      {app.cover && <Alert severity="info" sx={{ mb: 2 }} data-testid="cover-banner">{t('You are approving on behalf of the CEO until {date}. Pay details are hidden.', { date: formatDate(app.cover.until) })}</Alert>}
       {app.limited ? <LimitedReview app={app} onDone={onDone} /> : <FullReview app={app} onDone={onDone} onError={(m) => setError({ message: m })} />}
     </>
   );
