@@ -2,6 +2,27 @@
 
 
 
+
+## Unreleased – plainer wording
+
+Text only: no status, code or data changes, so applications in progress are unaffected.
+
+- Statuses read as sentences: "With Credit Underwriting", "With People and Culture", "With the CEO", "Sent back for changes", "Approved: accept the new terms", "Waiting for disbursement", "Declined by the applicant".
+- No internal terms on screen:
+  - "Room" is now "Available each month".
+  - "OPS" in sentences is now "Operations", or "paid out" for applicants.
+  - "P&C" is written in full.
+  - "Head of HR" is now "Head of People and Culture".
+  - "MFA" is now "Sign-in code".
+  - The loan's "journey" is no longer mentioned.
+- Plain confirmations: "Application sent", "Decision saved", "Product approved. Taking you back to Products and pricing…".
+- Shorter route, management and signing texts; the decision panel's final-approval lines no longer repeat the disbursement teams.
+- Facility cards in sentence case ("Maximum amount", "Term (months)", "Reducing balance"); insurance "0.6% once".
+- "For example" instead of "e.g."; the template help no longer mentions `{{schedule}}`, which agreements no longer use.
+- Swahili:
+  - "Mkurugenzi Mtendaji" throughout for the CEO.
+  - "Uendeshaji" for Operations.
+  - Unused prototype notes removed from the catalogue.
 ## Unreleased – one-off insurance; unused insurance on a top-up (D-117)
 
 - Insurance is one premium, a percentage of the loan amount, covering 12 months from disbursement. Labels: "Insurance (one-off, % of loan amount, 12 months' cover)" on Products and pricing; "0.6% one-off" on the facility cards; "Insurance (0.6% once, 12 months' cover)" in the calculator. The calculator copy is regenerated from the API's (`npm run calc:sync`).

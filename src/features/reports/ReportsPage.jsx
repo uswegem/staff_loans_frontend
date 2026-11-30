@@ -95,7 +95,7 @@ function Filters({ def, options, value, onChange }) {
       {has('category') && select('category', t('Category'), options.categories.map((c) => ({ value: c, label: t(c) })))}
       {has('status') && select('status', t('Status'), options.statuses.map((x) => (typeof x === 'string' ? { value: x, label: t(x) } : { ...x, label: t(x.label) })))}
       {has('q') && <TextField size="small" label={t('Search')} value={value.q} onChange={set('q')} placeholder={t('User, action or reference')} />}
-      {has('action') && <TextField size="small" label={t('Action starts with')} value={value.action} onChange={set('action')} placeholder={t('e.g. review.')} />}
+      {has('action') && <TextField size="small" label={t('Action starts with')} value={value.action} onChange={set('action')} placeholder={t('For example, review.')} />}
     </div>
   );
 }

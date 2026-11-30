@@ -85,7 +85,7 @@ function AffordabilitySummary({ a }) {
   return (
     <dl className={s.kv}>
       <dt>{t('Monthly instalment')}</dt><dd>{formatTzs(a.instalment)}</dd>
-      <dt>{t('Room: the instalment the applicant can afford')}</dt><dd>{formatTzs(a.room)}</dd>
+      <dt>{t('Available each month: the instalment the applicant can afford')}</dt><dd>{formatTzs(a.room)}</dd>
       <dt>{t('Remaining after this loan')}</dt><dd style={a.remaining < 0 ? { color: 'var(--bad)' } : undefined}>{formatTzs(a.remaining)}</dd>
       <dt>{t('Largest loan')}</dt><dd>{t('{amount} over {n} months', { amount: formatTzs(a.maxAmount), n: a.maxTenor })}</dd>
     </dl>
@@ -226,7 +226,7 @@ function FullReview({ app, onDone, onError }) {
               <dt>{t('Position')}</dt><dd>{a.title}, {a.department}</dd>
               <dt>{t('Work station')}</dt><dd>{a.station}</dd>
               <dt>{t('Category')}</dt><dd>{a.category}</dd>
-              {app.route && <><dt>{t('Route')}</dt><dd>{t(app.route.label)}: {(app.route.stageLabels || []).map((l) => t(l)).join(', ')}, {t('then Disbursement (People and Culture or OPS)')}</dd></>}
+              {app.route && <><dt>{t('Route')}</dt><dd>{t(app.route.label)}: {(app.route.stageLabels || []).map((l) => t(l)).join(', ')}, {t('then disbursement (People and Culture or Operations)')}</dd></>}
               <dt>{t('NIDA number')}</dt><dd>{a.nida || '—'}</dd>
               <dt>{t('Employment')}</dt><dd>{t('{type}, joined {date}', { type: t(a.employmentType), date: formatDate(a.dateJoined) })}</dd>
               <dt>{t('Retirement')}</dt><dd>{a.retirementDate ? formatDate(a.retirementDate) : t('No verified date of birth')}</dd>

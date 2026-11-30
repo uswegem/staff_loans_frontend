@@ -32,7 +32,7 @@ describe('Apply: open application of the same product', () => {
     stubs([open]);
     page();
     const alert = (await screen.findByText('Open Car Loan application SL-2026-00011')).closest('[role="alert"]');
-    expect(within(alert).getByText(/Pending Credit Underwriting/)).toBeInTheDocument(); // D-113
+    expect(within(alert).getByText(/With Credit Underwriting/)).toBeInTheDocument(); // D-113
     expect(within(alert).getByRole('link', { name: 'View' })).toHaveAttribute('href', '/applications/a11');
     expect(within(alert).getByRole('button', { name: 'Withdraw' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Car Loan/ })).toHaveAttribute('aria-disabled', 'true');
@@ -107,15 +107,15 @@ describe('Apply: loan cards', () => {
     expect(within(group).getByRole('radio', { name: /Car Loan/ }).querySelector('svg[data-icon="car"]')).not.toBeNull();
     // The rate pill under the name, with the method.
     expect(await within(pl).findByText('6% p.a.')).toBeInTheDocument();
-    expect(within(pl).getByText('(Reducing Balance)')).toBeInTheDocument();
+    expect(within(pl).getByText('(Reducing balance)')).toBeInTheDocument();
     // Five rows, in order.
     const rows = [...pl.querySelectorAll('dl > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]);
     expect(rows).toEqual([
-      ['Maximum Amount', 'TZS 300,000,000'],
-      ['Minimum Amount', 'TZS 500,000'],
-      ['Term (Months)', '6–120'],
-      ['Processing Fee', '1%'],
-      ['Insurance', '0.6% one-off'],
+      ['Maximum amount', 'TZS 300,000,000'],
+      ['Minimum amount', 'TZS 500,000'],
+      ['Term (months)', '6–120'],
+      ['Processing fee', '1%'],
+      ['Insurance', '0.6% once'],
     ]);
     expect(within(pl).getByText('Your maximum eligibility is calculated after payslip upload.')).toBeInTheDocument();
     // Nothing old or duplicated: no description, subheading, separate rate or tenure rows, cue.
@@ -133,7 +133,7 @@ describe('Apply: loan cards', () => {
     const pl = await screen.findByRole('radio', { name: /Staff Personal Loan/ });
     await within(pl).findByText('6% p.a.');
     const labels = [...pl.querySelectorAll('dt')].map((d) => d.textContent);
-    expect(labels).toEqual(['Maximum Amount', 'Minimum Amount', 'Term (Months)', 'Processing Fee']);
+    expect(labels).toEqual(['Maximum amount', 'Minimum amount', 'Term (months)', 'Processing fee']);
     expect(within(pl).getByText('0%')).toBeInTheDocument();
     expect(pl.textContent).not.toMatch(/undefined|null|NaN/);
   });
@@ -148,7 +148,7 @@ describe('Apply: loan cards', () => {
     page();
     const pl = await screen.findByRole('radio', { name: /Staff Personal Loan/ });
     expect(within(pl).queryByText(/p\.a\./)).toBeNull();
-    expect([...pl.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Maximum Amount', 'Minimum Amount', 'Term (Months)']);
+    expect([...pl.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Maximum amount', 'Minimum amount', 'Term (months)']);
     expect(pl.textContent).not.toMatch(/undefined|null|NaN/);
   });
 

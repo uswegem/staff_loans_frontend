@@ -219,7 +219,7 @@ export default function WorkflowPage() {
       <Card component="section" aria-labelledby="wf-routes">
         <CardContent sx={{ p: 3 }}>
           <h2 id="wf-routes" style={{ marginTop: 0, marginBottom: 8 }}>{t('Approval routes')}</h2>
-          <p className="small" style={{ marginTop: 0 }}>{t("The route comes from the applicant's role and the category on their staff record. After the last approval, the loan goes to Disbursement (People and Culture or OPS). Staff sign the agreement when applying and accept a revised agreement only if the approved terms differ.")}</p>
+          <p className="small" style={{ marginTop: 0 }}>{t("The route comes from the applicant's role and the category on their staff record. After the last approval, People and Culture or Operations pay the loan out. Staff sign the agreement when applying, and accept a revised one only if the approved terms differ.")}</p>
           <div className="tablewrap">
             <Table size="small" aria-label={t('Approval routes')}>
               <TableHead>
@@ -236,7 +236,7 @@ export default function WorkflowPage() {
               </TableBody>
             </Table>
           </div>
-          <p className="small muted" style={{ marginTop: 12 }}>{t("Management: CEO and Heads of Operations, Credit, People and Culture, Finance, Risk, Legal, Audit and Business. The CEO's own application ends with the Head of People and Culture; the Head of People and Culture's goes to the People and Culture Manager, then the CEO. Credit Underwriting recommends approval or rejection, or returns the application; every later reviewer can approve, return or reject. No amount thresholds.")}</p>
+          <p className="small muted" style={{ marginTop: 12 }}>{t("Management means the CEO and the Heads of Operations, Credit, People and Culture, Finance, Risk, Legal, Audit and Business. The CEO's own application ends with the Head of People and Culture; the Head of People and Culture's own goes to the People and Culture Manager, then the CEO. There are no amount thresholds.")}</p>
         </CardContent>
       </Card>
       <Card component="section" aria-labelledby="wf-calendar" sx={{ mt: 3 }}>

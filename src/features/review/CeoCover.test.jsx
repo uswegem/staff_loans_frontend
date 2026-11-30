@@ -100,7 +100,7 @@ describe("the CEO's Delegations page (D-116)", () => {
 
 describe('the cover reviewing (D-116)', () => {
   const app = {
-    id: 'r9', ref: 'SL-2026-00040', limited: false, status: 'pending_ceo', statusLabel: 'Pending CEO Approval', currentStage: 'ceo', cycle: 1,
+    id: 'r9', ref: 'SL-2026-00040', limited: false, status: 'pending_ceo', statusLabel: 'With the CEO', currentStage: 'ceo', cycle: 1,
     due: { overdue: false, hoursLeft: 5, hoursOverdue: 0, targetHours: 8 },
     route: { key: 'nonmgmt', label: 'Non-management staff', stages: ['credit', 'pc', 'ceo'], stageLabels: ['Credit Underwriting', 'People and Culture', 'CEO'] },
     submittedAt: '2026-11-20T08:00:00Z', product: { name: 'Personal Loan', version: 1, fields: [] }, amount: 4500000, tenor: 36, purpose: 'Furniture', productFields: {},

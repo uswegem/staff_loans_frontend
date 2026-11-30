@@ -37,17 +37,17 @@ describe('Users and roles', () => {
     open();
     await screen.findByText('Juma Kassim');
     const table = screen.getByRole('table', { name: 'Users' });
-    expect(within(table).queryByRole('columnheader', { name: 'MFA' })).toBeNull();
+    expect(within(table).queryByRole('columnheader', { name: 'Sign-in code' })).toBeNull();
     expect(within(table).queryByRole('columnheader', { name: 'Permissions' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Roles and permissions' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'More actions for Juma Kassim' }));
-    expect(screen.queryByRole('menuitem', { name: 'Reset MFA' })).toBeNull();
+    expect(screen.queryByRole('menuitem', { name: 'Reset sign-in code' })).toBeNull();
   });
 
   it('shows MFA when it is switched on', async () => {
     open('/admin/users', { mfaEnabled: true });
     await screen.findByText('Juma Kassim');
-    expect(screen.getByRole('columnheader', { name: 'MFA' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Sign-in code' })).toBeInTheDocument();
   });
 
   it('opens on ?status=locked and filters by status chips', async () => {

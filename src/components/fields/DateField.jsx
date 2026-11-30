@@ -64,7 +64,7 @@ export default function DateField({ value, onChange, name, inputProps = {}, erro
       name={name}
       disabled={disabled}
       value={text}
-      placeholder={t('e.g. 21 Nov 2026')}
+      placeholder={t('For example, 21 Nov 2026')}
       onChange={(e) => setText(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => { if (e.key === 'Enter') commit(); }}

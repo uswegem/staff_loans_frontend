@@ -37,7 +37,7 @@ describe('unused insurance on a top-up (D-117)', () => {
 
   it('the facility card shows insurance as one-off', () => {
     const rows = facilitySpecs({ maxAmount: 1000000 }, { insuranceBps: 60 });
-    expect(rows.find((r) => r.key === 'insurance').value).toBe('0.6% one-off');
+    expect(rows.find((r) => r.key === 'insurance').value).toBe('0.6% once');
   });
 });
 

@@ -96,7 +96,7 @@ function EditDialog({ editing, onClose, onSaved }) {
             </TextField>
             <DateField label={t('Use from')} required value={form.effectiveFrom} onChange={set('effectiveFrom')} InputLabelProps={{ shrink: true }} inputProps={{ min: todayEat() }} />
           </div>
-          <FileDrop accept=".txt,.md" label={t('The template text file')} inputLabel={t('Choose template text file')} hint={t('A .txt or .md file in the SLAS markup. Or paste the text below.')} onFile={readFile} />
+          <FileDrop accept=".txt,.md" label={t('The template text file')} inputLabel={t('Choose template text file')} hint={t('A .txt or .md file in the Staff Loans template format, or paste the text below.')} onFile={readFile} />
           <TextField
             label={t('Agreement text')}
             required
@@ -106,7 +106,7 @@ function EditDialog({ editing, onClose, onSaved }) {
             value={form.body}
             onChange={set('body')}
             inputProps={{ lang: form.language, style: { fontFamily: 'monospace', fontSize: 13 } }}
-            helperText={t('# title, ## heading, 1. clause, - item, ~ note, [ ] declaration to tick at signing; values in {{double braces}}; {{schedule}} on its own line for the Jedwali.')}
+            helperText={t('# title, ## heading, 1. clause, - item, ~ note, [ ] declaration to tick at signing; values in {{double braces}}. The repayment schedule is not part of the agreement.')}
           />
           <TextField label={t('What changed')} multiline minRows={2} value={form.note} onChange={set('note')} />
           <div className="row">

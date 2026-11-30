@@ -52,7 +52,7 @@ test('a product change needs the Head of Credit, then the Head of Risk and Compl
   const danielConfirm = daniel.getByRole('dialog', { name: 'Confirm approval' });
   await expect(danielConfirm).toContainText('This is the final approval.');
   await danielConfirm.getByRole('button', { name: /^Approve version \d+$/ }).click();
-  await expect(daniel.getByText(/^Product approved successfully/)).toBeVisible();
+  await expect(daniel.getByText(/^Product approved\. Taking you back/)).toBeVisible();
   // Final approval returns the checker to the products workspace.
   await expect(daniel).toHaveURL(/\/admin\/products$/);
 

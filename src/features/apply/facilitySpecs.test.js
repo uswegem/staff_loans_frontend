@@ -8,20 +8,20 @@ const table = (rows) => rows.map((r) => [r.label, r.value]);
 describe('facility card specifications', () => {
   it('lists the five rows in order, from the product and the pricing', () => {
     expect(table(facilitySpecs(product, PRICING))).toEqual([
-      ['Maximum Amount', 'TZS 200,000,000'],
-      ['Minimum Amount', 'TZS 500,000'],
-      ['Term (Months)', '6–60'],
-      ['Processing Fee', '1%'],
-      ['Insurance', '0.6% one-off'],
+      ['Maximum amount', 'TZS 200,000,000'],
+      ['Minimum amount', 'TZS 500,000'],
+      ['Term (months)', '6–60'],
+      ['Processing fee', '1%'],
+      ['Insurance', '0.6% once'],
     ]);
     expect(facilitySpecs(product, PRICING)[0].strong).toBe(true);
   });
 
   it('formats other values without inventing any', () => {
     const rows = facilitySpecs({ ...product, maxAmount: 300000000, minTenor: 12, maxTenor: 120 }, { ...PRICING, interestBps: 650, insuranceBps: 75 });
-    expect(table(rows)[0]).toEqual(['Maximum Amount', 'TZS 300,000,000']);
-    expect(table(rows)[2]).toEqual(['Term (Months)', '12–120']);
-    expect(table(rows)[4]).toEqual(['Insurance', '0.75% one-off']);
+    expect(table(rows)[0]).toEqual(['Maximum amount', 'TZS 300,000,000']);
+    expect(table(rows)[2]).toEqual(['Term (months)', '12–120']);
+    expect(table(rows)[4]).toEqual(['Insurance', '0.75% once']);
   });
 
   it('shows one value for a fixed tenor', () => {
@@ -32,12 +32,12 @@ describe('facility card specifications', () => {
   });
 
   it('names the top-up processing fee when the product allows top-ups and it differs', () => {
-    expect(table(facilitySpecs({ ...product, topUpAllowed: true }, PRICING))[3]).toEqual(['Processing Fee', '1% (top-up 0.5%)']);
-    expect(table(facilitySpecs({ ...product, topUpAllowed: true }, { ...PRICING, processingFeeTopUpBps: 100 }))[3]).toEqual(['Processing Fee', '1%']);
+    expect(table(facilitySpecs({ ...product, topUpAllowed: true }, PRICING))[3]).toEqual(['Processing fee', '1% (top-up 0.5%)']);
+    expect(table(facilitySpecs({ ...product, topUpAllowed: true }, { ...PRICING, processingFeeTopUpBps: 100 }))[3]).toEqual(['Processing fee', '1%']);
   });
 
   it('keeps configured zeros and leaves out what is not configured', () => {
-    expect(table(facilitySpecs(product, { interestBps: 600, processingFeeBps: 0, insuranceBps: 0 })).slice(3)).toEqual([['Processing Fee', '0%'], ['Insurance', '0% one-off']]);
+    expect(table(facilitySpecs(product, { interestBps: 600, processingFeeBps: 0, insuranceBps: 0 })).slice(3)).toEqual([['Processing fee', '0%'], ['Insurance', '0% once']]);
     expect(facilitySpecs(product, {}).map((r) => r.key)).toEqual(['max', 'min', 'term']);
     expect(facilitySpecs(product, null).map((r) => r.key)).toEqual(['max', 'min', 'term']);
     expect(facilitySpecs({ name: 'Odd', maxAmount: 'abc', minAmount: NaN }, { insuranceBps: '60' })).toEqual([]);
@@ -46,8 +46,8 @@ describe('facility card specifications', () => {
   });
 
   it('gives the rate pill only when an interest rate is configured', () => {
-    expect(ratePill(PRICING)).toEqual({ rate: '6% p.a.', method: 'Reducing Balance' });
-    expect(ratePill({ interestBps: 0 })).toEqual({ rate: '0% p.a.', method: 'Reducing Balance' });
+    expect(ratePill(PRICING)).toEqual({ rate: '6% p.a.', method: 'Reducing balance' });
+    expect(ratePill({ interestBps: 0 })).toEqual({ rate: '0% p.a.', method: 'Reducing balance' });
     expect(ratePill({})).toBeNull();
     expect(ratePill(null)).toBeNull();
   });

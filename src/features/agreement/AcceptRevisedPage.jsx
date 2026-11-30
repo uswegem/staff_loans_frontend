@@ -136,7 +136,7 @@ export default function AcceptRevisedPage() {
       <Dialog open={declining} onClose={() => setDeclining(false)} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ fontSize: 22, fontWeight: 700 }}>{t('Decline the revised terms?')}</DialogTitle>
         <DialogContent>
-          <TextField label={t('Reason')} required multiline minRows={2} value={reason} onChange={(e) => setReason(e.target.value)} sx={{ mt: 1 }} helperText={t('The application closes as Declined by Applicant.')} />
+          <TextField label={t('Reason')} required multiline minRows={2} value={reason} onChange={(e) => setReason(e.target.value)} sx={{ mt: 1 }} helperText={t('The application closes as declined by the applicant.')} />
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setDeclining(false)}>{t('Keep it')}</Button>

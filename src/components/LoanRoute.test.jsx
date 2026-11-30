@@ -20,7 +20,7 @@ describe('loan route with the People and Culture stage', () => {
   });
 
   it('labels the new status', () => {
-    expect(statusLabel('pending_pc')).toBe('Pending People and Culture Review');
+    expect(statusLabel('pending_pc')).toBe('With People and Culture');
   });
 
   it('still shows an application on the old route at the Head of HR', () => {

@@ -665,7 +665,7 @@ function SignStep({ app, onBack, onSigned }) {
               </WrapButton>
             </div>
             <p className="xs muted" style={{ marginTop: 12 }}>
-              {t('Signing records your name, time, IP address and a fingerprint of this exact text. The agreement takes effect when the application gets final approval on these terms. If a reviewer changes the amount or tenor, you accept a revised agreement before the loan is paid. If the application is rejected or withdrawn it becomes void; if it is returned, you sign a new one when you resubmit.')}
+              {t('Signing records your name, the time, your IP address and a secure copy of this exact text. The agreement takes effect once the application gets final approval on these terms. If a reviewer changes the amount or tenor, you will accept a revised agreement before the loan is paid. If the application is rejected or withdrawn, the agreement is void; if it is sent back, you sign again when you resubmit.')}
             </p>
           </div>
         </form>

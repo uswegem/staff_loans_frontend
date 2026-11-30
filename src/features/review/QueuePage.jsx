@@ -39,7 +39,7 @@ export default function QueuePage() {
         {canDelegate && <Link component={RouterLink} to="/delegation">{t('Away? Set a delegate')}</Link>}
       </div>
       {toast && ['moved', 'approved', 'revised'].includes(outcome) ? (
-        <SuccessScreen title={t('Decision recorded successfully')} message={location.state?.empty ? `${toast} ${t('No more applications waiting for you.')}` : toast} primaryAction={{ label: t('Back to the queue'), onClick: () => { setToast(null); setOutcome(null); } }} />
+        <SuccessScreen title={t('Decision saved')} message={location.state?.empty ? `${toast} ${t('No more applications waiting for you.')}` : toast} primaryAction={{ label: t('Back to the queue'), onClick: () => { setToast(null); setOutcome(null); } }} />
       ) : toast && <Alert severity={outcome === 'rejected' ? 'info' : 'success'} sx={{ mb: 2 }} onClose={() => setToast(null)}>{toast}</Alert>}
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
       {/* Explains the short rows once, only when there are some. */}

@@ -4,7 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { as } from './helpers';
 
-const ROWS = ['Maximum Amount', 'Minimum Amount', 'Term (Months)', 'Processing Fee', 'Insurance'];
+const ROWS = ['Maximum amount', 'Minimum amount', 'Term (months)', 'Processing fee', 'Insurance'];
 
 test('facility cards: structure, equal heights, choosing one, and its limits on the next step', async ({ browser }) => {
   const page = await as(browser, 'LFB0318');
@@ -21,7 +21,7 @@ test('facility cards: structure, equal heights, choosing one, and its limits on 
     /* eslint-disable no-await-in-loop */
     await expect(card).toHaveAttribute('aria-checked', 'false');
     await expect(card.locator('svg[data-icon]').first()).toHaveAttribute('aria-hidden', 'true');
-    await expect(card.getByText(/^Rate\s+\d+(\.\d+)?% p\.a\.\s+\(Reducing Balance\)$/)).toBeVisible();
+    await expect(card.getByText(/^Rate\s+\d+(\.\d+)?% p\.a\.\s+\(Reducing balance\)$/)).toBeVisible();
     expect(await card.locator('dt').allTextContents()).toEqual(ROWS);
     await expect(card.getByText('Your maximum eligibility is calculated after payslip upload.')).toBeVisible();
     await expect(card).not.toContainText(/undefined|NaN|financing facility/i);
@@ -35,8 +35,8 @@ test('facility cards: structure, equal heights, choosing one, and its limits on 
 
   // Choose the Housing / Education Loan: its limits carry into the loan details.
   const housing = group.getByRole('radio', { name: /^Housing \/ Education Loan/ });
-  const max = (await housing.locator('dt:text-is("Maximum Amount") + dd').textContent()).replace(/^TZS\s*/, '');
-  const term = await housing.locator('dt:text-is("Term (Months)") + dd').textContent();
+  const max = (await housing.locator('dt:text-is("Maximum amount") + dd').textContent()).replace(/^TZS\s*/, '');
+  const term = await housing.locator('dt:text-is("Term (months)") + dd').textContent();
   const maxTenor = term.split('–').pop();
   await housing.click();
   await expect(page).toHaveURL(/\/apply\/[0-9a-f]{24}/);

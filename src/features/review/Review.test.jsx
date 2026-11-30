@@ -32,7 +32,7 @@ const full = {
   ref: 'SL-2026-00031',
   limited: false,
   status: 'pending_hr',
-  statusLabel: 'Pending HR Review',
+  statusLabel: 'With the Head of People and Culture',
   currentStage: 'hr',
   due: { overdue: false, hoursLeft: 5, hoursOverdue: 0, targetHours: 8 },
   route: { key: 'nonmgmt', label: 'Non-management staff', stages: ['credit', 'hr', 'ceo'], stageLabels: ['Credit Analyst', 'Head of HR', 'CEO'], limitedCredit: false },
@@ -294,8 +294,8 @@ describe('review screen', () => {
     stubHttp({ 'GET /review/r2': () => [200, { data: { ...full, calcAtSubmission, deductions, topUp: { on: true, payslipLine: { label: 'Staff Loan - Personal', amount: 150000 } } } }] });
     renderAt('/review/r2', '/review/:id', <ReviewPage />, { permissions: ['review.hr'] });
     expect(await screen.findByText('Less payslip deductions other than the product being topped up')).toBeInTheDocument();
-    expect(screen.getByText('Less SLAS loans not yet on the payslip')).toBeInTheDocument();
-    expect(screen.getByText('Room: the instalment the applicant can afford')).toBeInTheDocument();
+    expect(screen.getByText('Less loans in this system not yet on the payslip')).toBeInTheDocument();
+    expect(screen.getByText('Available each month: the instalment the applicant can afford')).toBeInTheDocument();
     expect(screen.getByText('(being topped up, not counted)')).toBeInTheDocument();
     expect(screen.getByText('(matches no product: counted, check with Payroll)')).toBeInTheDocument();
     expect(screen.getByText('Staff Loan - Personal, TZS 150,000 a month')).toBeInTheDocument();
@@ -310,7 +310,7 @@ describe('review screen', () => {
 
 describe('reopening an application that has moved on (D-113 fix)', () => {
   it('Credit Underwriting sees where it is now and its own recommendation, without crashing (no route, no panel)', async () => {
-    const moved = { ...limited, status: 'pending_pc', statusLabel: 'Pending People and Culture Review', currentStage: 'pc', currentStageLabel: 'People and Culture', panel: null, myDecisions: [{ action: 'recommend_rejection', stage: 'credit', comment: 'Bureau shows recent defaults.', at: '2026-11-26T09:00:00Z' }], creditRecommendation: { outcome: 'reject', reason: 'Bureau shows recent defaults.', crbOutcome: 'High Risk', by: 'Juma Kassim', onBehalfOf: null, at: '2026-11-26T09:00:00Z' } };
+    const moved = { ...limited, status: 'pending_pc', statusLabel: 'With People and Culture', currentStage: 'pc', currentStageLabel: 'People and Culture', panel: null, myDecisions: [{ action: 'recommend_rejection', stage: 'credit', comment: 'Bureau shows recent defaults.', at: '2026-11-26T09:00:00Z' }], creditRecommendation: { outcome: 'reject', reason: 'Bureau shows recent defaults.', crbOutcome: 'High Risk', by: 'Juma Kassim', onBehalfOf: null, at: '2026-11-26T09:00:00Z' } };
     delete moved.route;
     stubHttp({ 'GET /review/r1': () => [200, { data: moved }] });
     renderAt('/review/r1', '/review/:id', <ReviewPage />, { permissions: ['review.credit'] });
