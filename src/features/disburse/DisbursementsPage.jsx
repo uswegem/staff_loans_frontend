@@ -135,7 +135,7 @@ function ConfirmDisbursementDialog({ id, onClose, onDone }) {
       <form onSubmit={submit} noValidate>
         <DialogTitle sx={{ fontSize: 22, fontWeight: 700 }}>
           {t('Mark as disbursed')}
-          <div className="small muted" style={{ fontWeight: 400, marginTop: 6 }}>{t("Disburse in core banking first. Marking it as disbursed closes the loan's journey in Staff Loans.")}</div>
+          <div className="small muted" style={{ fontWeight: 400, marginTop: 6 }}>{t('Disburse in core banking first. Marking it as disbursed completes the loan in Staff Loans.')}</div>
         </DialogTitle>
         <DialogContent sx={{ display: 'grid', gap: 2 }}>
           {!d && !error && <p className="muted" role="status">{t('Loading…')}</p>}
@@ -155,7 +155,7 @@ function ConfirmDisbursementDialog({ id, onClose, onDone }) {
               )}
               <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
                 <DateField label={t('Disbursement date')} required value={date} onChange={(e) => setDate(e.target.value)} InputLabelProps={{ shrink: true }} inputProps={{ min: d.earliestDate, max: d.today }} />
-                <TextField label={t('Transaction reference')} required value={ref} onChange={(e) => setRef(e.target.value)} placeholder={t('e.g. FT26294AB12')} inputProps={{ maxLength: 40 }} />
+                <TextField label={t('Transaction reference')} required value={ref} onChange={(e) => setRef(e.target.value)} placeholder={t('For example, FT26294AB12')} inputProps={{ maxLength: 40 }} />
               </div>
               <TextField label={t('Comment')} required multiline minRows={2} value={comment} onChange={(e) => setComment(e.target.value)} inputProps={{ maxLength: COMMENT_MAX }} helperText={t('Required, {min} to {max} characters. Kept with the disbursement record.', { min: COMMENT_MIN, max: COMMENT_MAX })} />
             </>
@@ -273,7 +273,7 @@ export default function DisbursementsPage() {
       <div className="pagehead">
         <div>
           <h1>{t('Disbursement')}</h1>
-          <p>{t('Loans with final approval. People and Culture or OPS download the papers and mark each loan as disbursed once the money is paid out.')}</p>
+          <p>{t('Loans with final approval. People and Culture or Operations download the papers and mark each loan as disbursed once the money is paid out.')}</p>
         </div>
         <Button onClick={() => disbursementsApi.exportRegister().catch((e) => setError(apiError(e).message))}>{t('Export disbursed register')}</Button>
       </div>

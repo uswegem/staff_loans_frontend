@@ -68,7 +68,7 @@ describe('product version page (FR-59)', () => {
     expect(within(dialog).getByText(/This is the final approval/)).toBeInTheDocument();
     expect(calls.map((c) => c.key)).not.toContain('POST /admin/product-versions/v2/approve');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Approve version 2' }));
-    expect(await screen.findByText(/Product approved successfully/)).toBeInTheDocument();
+    expect(await screen.findByText(/Product approved\. Taking you back/)).toBeInTheDocument();
     expect(calls.map((c) => c.key)).toContain('POST /admin/product-versions/v2/approve');
   });
 

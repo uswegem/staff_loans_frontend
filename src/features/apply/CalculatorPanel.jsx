@@ -58,8 +58,8 @@ export function Combined({ q, viewer }) {
     <>
       <div className={`${s.line} ${s.total}`}><span>{t('Combined limit ({pct} of Net Pay)', { pct: pct(q.rates.affordabilityBps, 0) })}</span><b>{formatNumber(c.cap)}</b></div>
       <div className={s.line}><span>{c.topUp ? t('Less payslip deductions other than the product being topped up') : t('Less payslip deductions')}</span><b>{less(c.payslipDeductions)}</b></div>
-      <div className={s.line}><span>{t('Less SLAS loans not yet on the payslip')}</span><b>{less(c.slasNotOnPayslip)}</b></div>
-      <div className={`${s.line} ${s.total}`}><span>{viewer === 'reviewer' ? t('Room: the instalment the applicant can afford') : t('Room: the instalment you can afford')}</span><b>{formatNumber(c.available)}</b></div>
+      <div className={s.line}><span>{t('Less loans in this system not yet on the payslip')}</span><b>{less(c.slasNotOnPayslip)}</b></div>
+      <div className={`${s.line} ${s.total}`}><span>{viewer === 'reviewer' ? t('Available each month: the instalment the applicant can afford') : t('Available each month: the instalment you can afford')}</span><b>{formatNumber(c.available)}</b></div>
       <div className={s.line}><span>{t('New instalment')}</span><b>−{formatNumber(c.newInstalment)}</b></div>
       {remaining}
     </>
@@ -141,7 +141,7 @@ export default function CalculatorPanel({ q, amount, tenor, topUp, hasPayslip = 
         {hasPayslip && (
           <div className={s.calc} style={{ marginTop: 12 }}>
             {/* The bar above already shows the limit; repeat Room only when it differs. */}
-            {!(ready && q.combined.available === q.maxInstalment) && <div className={s.line}><span>{t('Room: the instalment you can afford')}</span><b>{t('TZS {amount} a month', { amount: formatNumber(q.combined.available) })}</b></div>}
+            {!(ready && q.combined.available === q.maxInstalment) && <div className={s.line}><span>{t('Available each month: the instalment you can afford')}</span><b>{t('TZS {amount} a month', { amount: formatNumber(q.combined.available) })}</b></div>}
             <div className={s.line}><span>{t('You can borrow up to')}</span><b>{t('TZS {amount} over {n} months', { amount: formatNumber(q.maxAmount), n: q.maxTenor })}</b></div>
             {ready && tenor !== q.maxTenor && <div className={s.line}><span>{t('Over {n} months, up to', { n: tenor })}</span><b>TZS {formatNumber(q.maxAmountAtTenor)}</b></div>}
           </div>

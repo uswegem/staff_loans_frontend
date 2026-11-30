@@ -157,7 +157,7 @@ function CodeStep({ mfaToken, onDone, onBack, onLocked }) {
   return (
     <>
       <h2>{t('Enter your one-time code')}</h2>
-      <p className={s.lead}>{t('Open your authenticator app and enter the 6-digit code for Staff Loans. Reviewers, OPS and administrators confirm a code at every sign-in.')}</p>
+      <p className={s.lead}>{t('Open your authenticator app and enter the 6-digit code for Staff Loans. Reviewers, Operations and administrators enter a code at every sign-in.')}</p>
       <form className={s.fields} onSubmit={submit} noValidate autoComplete="off">
         <div>
           <label htmlFor="otp0" className="small" style={{ fontWeight: 600, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>{t('6-digit code')}</label>

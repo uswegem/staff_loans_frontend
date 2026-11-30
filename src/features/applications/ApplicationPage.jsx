@@ -43,7 +43,7 @@ function Schedule({ app }) {
       <CardContent sx={{ p: 3 }}>
         <h3 style={{ marginBottom: 4 }}>{t('Repayment schedule')}</h3>
         <p className="small muted" style={{ margin: '0 0 12px' }}>
-          {app.scheduleBasis === 'disbursement' ? t('From the disbursement date, {date}.', { date: formatDate(app.disbursement?.date) }) : t('From final approval. It is set again from the date OPS disburses the loan.')}
+          {app.scheduleBasis === 'disbursement' ? t('From the disbursement date, {date}.', { date: formatDate(app.disbursement?.date) }) : t('From final approval. It is set again from the date the loan is paid out.')}
         </p>
         <div className="tablewrap">
           <Table size="small" aria-label={t('Repayment schedule')}>
@@ -124,14 +124,14 @@ export default function ApplicationPage() {
       <div className="stack">
         {params.get('submitted') && app.cycle > 0 && app.history.some((h) => h.action === 'submit' || h.action === 'resubmit') && !['draft', 'returned', 'rejected', 'withdrawn', 'declined'].includes(app.status) && (
           <SuccessScreen
-            title={t('Application submitted successfully')}
+            title={t('Application sent')}
             message={t('Your agreement {number} is signed. It takes effect when the application gets final approval on these terms.', { number: current?.number })}
           />
         )}
         {app.status === 'pending_reaccept' && (
           <Alert severity="warning" action={<Button variant="contained" size="small" component={RouterLink} to={`/accept/${app.id}`}>{t('Review revised terms')}</Button>}>
             <AlertTitle>{t('Approved at revised terms')}</AlertTitle>
-            {t('{amount} over {n} months.', { amount: formatTzs(app.approved?.amount), n: app.approved?.tenor })} {t('Read and accept the revised agreement so OPS can disburse.')}
+            {t('{amount} over {n} months.', { amount: formatTzs(app.approved?.amount), n: app.approved?.tenor })} {t('Read and accept the revised agreement so the loan can be paid out.')}
           </Alert>
         )}
         {app.status === 'disbursed' && app.disbursement && (

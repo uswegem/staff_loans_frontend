@@ -222,7 +222,7 @@ export default function UsersPage() {
               <TableRow>
                 <TableCell>{t('User')}</TableCell>
                 <TableCell>{t('Roles')}</TableCell>
-                {mfaOn && <TableCell>{t('MFA')}</TableCell>}
+                {mfaOn && <TableCell>{t('Sign-in code')}</TableCell>}
                 <TableCell>{t('Status')}</TableCell>
                 <TableCell>{t('Last sign-in')}</TableCell>
                 <TableCell />
@@ -280,7 +280,7 @@ export default function UsersPage() {
 
       <Menu anchorEl={menu?.anchor} open={!!menu} onClose={() => setMenu(null)}>
         {target?.status === 'locked' && <MenuItem onClick={() => setDialog({ type: 'unlock', user: target })}>{t('Unlock account')}</MenuItem>}
-        {mfaOn && target?.mfa.enabled && <MenuItem onClick={() => setDialog({ type: 'mfa', user: target })}>{t('Reset MFA')}</MenuItem>}
+        {mfaOn && target?.mfa.enabled && <MenuItem onClick={() => setDialog({ type: 'mfa', user: target })}>{t('Reset sign-in code')}</MenuItem>}
         <MenuItem onClick={() => setDialog({ type: 'password', user: target })}>{t('Issue temporary password')}</MenuItem>
         {target?.status === 'deactivated' ? (
           <MenuItem onClick={() => run(() => usersApi.activate(target.id), t('{name} can sign in again.', { name: target.fullName }))}>{t('Activate')}</MenuItem>
@@ -328,7 +328,7 @@ export default function UsersPage() {
         <ConfirmDialog title={t('Unlock account')} body={t('Confirm who {name} is before unlocking. The unlock is recorded in the audit log.', { name: dialog.user.fullName })} action={t('Unlock')} onClose={() => setDialog(null)} onConfirm={() => run(() => usersApi.unlock(dialog.user.id), t('{name} is unlocked.', { name: dialog.user.fullName }))} />
       )}
       {dialog?.type === 'mfa' && (
-        <ConfirmDialog title={t('Reset MFA')} body={t('{name} will be signed out and must set up their authenticator app again at the next sign-in.', { name: dialog.user.fullName })} action={t('Reset MFA')} onClose={() => setDialog(null)} onConfirm={() => run(() => usersApi.resetMfa(dialog.user.id), t('MFA reset for {name}.', { name: dialog.user.fullName }))} />
+        <ConfirmDialog title={t('Reset sign-in code')} body={t('{name} will be signed out and must set up their authenticator app again at the next sign-in.', { name: dialog.user.fullName })} action={t('Reset sign-in code')} onClose={() => setDialog(null)} onConfirm={() => run(() => usersApi.resetMfa(dialog.user.id), t('Sign-in code reset for {name}.', { name: dialog.user.fullName }))} />
       )}
       {dialog?.type === 'deactivate' && (
         <ConfirmDialog title={t('Deactivate user')} body={t('{name} is signed out and cannot sign in until reactivated. Their loan records stay.', { name: dialog.user.fullName })} destructive action={t('Deactivate')} onClose={() => setDialog(null)} onConfirm={() => run(() => usersApi.deactivate(dialog.user.id), t('{name} is deactivated.', { name: dialog.user.fullName }))} />

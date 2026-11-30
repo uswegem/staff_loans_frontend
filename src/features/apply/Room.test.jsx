@@ -75,8 +75,8 @@ describe('Room on the apply screen (D-101)', () => {
     // 668,750 − (150,000 + 100,000 + 70,000) − 60,000 = 288,750
     expect(within(row('Combined limit (50% of Net Pay)')).getByText('668,750')).toBeInTheDocument();
     expect(within(row('Less payslip deductions')).getByText('−320,000')).toBeInTheDocument();
-    expect(within(row('Less SLAS loans not yet on the payslip')).getByText('−60,000')).toBeInTheDocument();
-    expect(within(screen.getAllByText('Room: the instalment you can afford').at(-1).closest('div')).getByText('288,750')).toBeInTheDocument();
+    expect(within(row('Less loans in this system not yet on the payslip')).getByText('−60,000')).toBeInTheDocument();
+    expect(within(screen.getAllByText('Available each month: the instalment you can afford').at(-1).closest('div')).getByText('288,750')).toBeInTheDocument();
     expect(screen.getByText('Remaining after this loan')).toBeInTheDocument();
     expect(screen.queryByText('Your other loans in Staff Loans')).toBeNull();
     // Each line with its matched product.

@@ -17,7 +17,7 @@ const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 export function ratePill(pricing, t = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (_, k) => v[k]) : s)) {
   const bps = num(pricing?.interestBps);
   if (bps === null) return null;
-  return { rate: t('{rate} p.a.', { rate: pct(bps) }), method: t('Reducing Balance') };
+  return { rate: t('{rate} p.a.', { rate: pct(bps) }), method: t('Reducing balance') };
 }
 
 /** The tenor as one value: "6–60", or "12" when the minimum and maximum are the same. */
@@ -38,17 +38,17 @@ export function facilitySpecs(product, pricing, t = (s, v) => (v ? s.replace(/\{
   const rows = [];
   const max = num(product?.maxAmount);
   const min = num(product?.minAmount);
-  if (max !== null) rows.push({ key: 'max', label: t('Maximum Amount'), value: formatTzs(max), strong: true });
-  if (min !== null) rows.push({ key: 'min', label: t('Minimum Amount'), value: formatTzs(min) });
+  if (max !== null) rows.push({ key: 'max', label: t('Maximum amount'), value: formatTzs(max), strong: true });
+  if (min !== null) rows.push({ key: 'min', label: t('Minimum amount'), value: formatTzs(min) });
   const term = termRange(product?.minTenor, product?.maxTenor);
-  if (term !== null) rows.push({ key: 'term', label: t('Term (Months)'), value: term });
+  if (term !== null) rows.push({ key: 'term', label: t('Term (months)'), value: term });
   const fee = num(pricing?.processingFeeBps);
   if (fee !== null) {
     const topUp = num(pricing?.processingFeeTopUpBps);
     const value = product?.topUpAllowed && topUp !== null && topUp !== fee ? t('{rate} (top-up {topUp})', { rate: pct(fee), topUp: pct(topUp) }) : pct(fee);
-    rows.push({ key: 'fee', label: t('Processing Fee'), value });
+    rows.push({ key: 'fee', label: t('Processing fee'), value });
   }
   const insurance = num(pricing?.insuranceBps);
-  if (insurance !== null) rows.push({ key: 'insurance', label: t('Insurance'), value: t('{rate} one-off', { rate: pct(insurance) }) }); // D-117
+  if (insurance !== null) rows.push({ key: 'insurance', label: t('Insurance'), value: t('{rate} once', { rate: pct(insurance) }) }); // D-117
   return rows;
 }

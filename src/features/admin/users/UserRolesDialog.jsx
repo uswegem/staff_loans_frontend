@@ -125,7 +125,7 @@ export default function UserRolesDialog({ user, roles, catalogue, onClose, onSav
           </Table>
         </div>
         <h4 style={{ marginTop: 16 }}>
-          {t('Effective permissions')} {mfaOn && needsMfa(effective, catalogue) && <Chip size="small" color="success" label={t('MFA required')} sx={{ ml: 1 }} />}
+          {t('Effective permissions')} {mfaOn && needsMfa(effective, catalogue) && <Chip size="small" color="success" label={t('Sign-in code required')} sx={{ ml: 1 }} />}
         </h4>
         <p className="small">{effective.map(label).join('; ') || t('None')}</p>
       </DialogContent>
