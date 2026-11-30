@@ -2,11 +2,11 @@
 // (GET /products) and the live pricing (GET /pricing). Nothing is invented: a value that is
 // not configured, or is not a number, leaves its row (or the rate pill) out.
 //
-// Pricing applies to every product. Its rates are yearly (interestBps "Interest a year",
-// insuranceBps "Insurance a year") and the processing fees are percentages of the amount
-// (processingFeeBps for a new loan, processingFeeTopUpBps for a top-up). Instalments are
-// worked out on the reducing balance (loanCalculator), the only method the system has.
-// Insurance collection timing is not configured, so it is not shown.
+// Pricing applies to every product. Interest is yearly (interestBps "Interest a year");
+// insurance is one premium, a percentage of the amount, charged once and covering 12 months
+// (insuranceBps, D-117); the processing fees are percentages of the amount (processingFeeBps
+// for a new loan, processingFeeTopUpBps for a top-up). Instalments are worked out on the
+// reducing balance (loanCalculator), the only method the system has.
 
 import { formatTzs } from '../../lib/format';
 import { pct } from '../../lib/dates';
@@ -49,6 +49,6 @@ export function facilitySpecs(product, pricing, t = (s, v) => (v ? s.replace(/\{
     rows.push({ key: 'fee', label: t('Processing Fee'), value });
   }
   const insurance = num(pricing?.insuranceBps);
-  if (insurance !== null) rows.push({ key: 'insurance', label: t('Insurance'), value: t('{rate} p.a.', { rate: pct(insurance) }) });
+  if (insurance !== null) rows.push({ key: 'insurance', label: t('Insurance'), value: t('{rate} one-off', { rate: pct(insurance) }) }); // D-117
   return rows;
 }

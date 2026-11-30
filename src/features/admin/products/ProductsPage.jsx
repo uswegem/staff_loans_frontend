@@ -50,7 +50,7 @@ function PricingCard({ pricing, canMake, onChange }) {
             {[
               [pct(live.interestBps), 'Interest a year, reducing balance'],
               [`${pct(live.processingFeeBps)} / ${pct(live.processingFeeTopUpBps)}`, 'Processing fee, new loan / top-up'],
-              [pct(live.insuranceBps), 'Insurance a year, pro-rata, one-off'],
+              [pct(live.insuranceBps), "Insurance (one-off, % of loan amount, 12 months' cover)"],
               [pct(live.affordabilityBps, 0), 'Instalment limit, of adjusted net pay'],
               [pct(live.pensionBps, 0), 'Pension, of basic salary'],
               [`TZS ${formatNumber(live.instalmentRounding)}`, 'Instalment rounded up to'],

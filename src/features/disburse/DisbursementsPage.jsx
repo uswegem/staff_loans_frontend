@@ -69,6 +69,17 @@ function Summary({ d }) {
       <dt>{t('Instalment')}</dt><dd>{t('{amount} for {n} months', { amount: formatTzs(d.instalment), n: d.tenor })}</dd>
       <dt>{t('Recovery set-up')}</dt><dd>{t('Salary deduction (HR and Finance)')}</dd>
       {d.topUp && <><dt>{t('Top-up')}</dt><dd>{t('Settle {ref} from this loan', { ref: topUpName(d.topUp) })}</dd></>}
+      {/* D-117: outstanding, less the unused insurance fixed at signing, settlement, fees, net. */}
+      {d.topUp && (
+        <>
+          <dt>{t('Outstanding balance')}</dt><dd>{d.topUp.outstanding != null ? formatTzs(d.topUp.outstanding) : t('Confirm in core banking')}</dd>
+          <dt>{t('Less unused insurance')}</dt><dd>{formatTzs(d.topUp.insuranceRefund || 0)}</dd>
+          <dt>{t('Settlement payable')}</dt><dd>{d.topUp.outstanding != null ? formatTzs(d.topUp.settlement) : t('The confirmed balance less the unused insurance')}</dd>
+          <dt>{t('Fees deducted')}</dt><dd>{formatTzs(d.topUp.fees)}</dd>
+          {d.topUp.outstanding != null && <><dt>{t('Net amount to credit')}</dt><dd><b>{formatTzs(d.topUp.net)}</b></dd></>}
+          {d.topUp.preSlas && d.topUp.insuranceNote && <><dt>{t('Note')}</dt><dd data-testid="topup-insurance-note">{d.topUp.insuranceNote}</dd></>}
+        </>
+      )}
     </dl>
   );
 }

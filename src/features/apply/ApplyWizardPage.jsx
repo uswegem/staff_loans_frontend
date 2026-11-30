@@ -3,6 +3,7 @@
 // read and sign the agreement. Signing submits; there is no other way to submit.
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import TopUpInsurance from '../../components/TopUpInsurance';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import { Alert, AlertTitle, Button, Card, Checkbox, FormControlLabel, MenuItem, Slider, TextField, Portal, useMediaQuery } from '@mui/material';
 import { applicationsApi } from '../../api/applications';
@@ -509,6 +510,8 @@ function ReviewStep({ app, form, onBack, onNext, onEdit }) {
             [t('First instalment'), q.firstDueDate ? formatDay(q.firstDueDate) : null],
           ]}
           />
+          {/* D-117: unused insurance on the loan settled, an estimate until you sign. */}
+          {form.topUp.on && <TopUpInsurance s={app.topUpSettlement} />}
           <details style={{ marginTop: 12 }}>
             <summary className="small" style={{ cursor: 'pointer', fontWeight: 600 }}>{t('How your limit is worked out')}</summary>
             <div style={{ marginTop: 8 }}><Breakdown q={q} deductions={app.deductions && { ...app.deductions, topUpLine: topUpLineOf(app.deductions, form) }} topUp={form.topUp.on} /></div>

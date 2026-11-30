@@ -27,7 +27,7 @@ const PRICING = {
 describe('calculator copy (same module as the API)', () => {
   it('matches the prototype worked example', () => {
     const q = quote({ amount: 4500000, tenor: 36, pay: { basic: 1850000, lfbDeductions: 0 }, pricing: PRICING, startDay: '2026-10-29', maxTenor: 60, maxAmountCap: 300000000 });
-    expect([q.instalment, q.maxInstalment, q.totalInterest, q.processingFee, q.insuranceFee, q.maxAmount]).toEqual([136900, 668750, 428351, 45000, 81000, 34588000]);
+    expect([q.instalment, q.maxInstalment, q.totalInterest, q.processingFee, q.insuranceFee, q.maxAmount]).toEqual([136900, 668750, 428351, 45000, 27000, 34588000]);
   });
 });
 

@@ -3,7 +3,6 @@
 // recomputes on every save and at signing.
 
 import { formatNumber, formatDay } from '../../lib/format';
-import { plural } from '../../lib/plural';
 import { pct } from '../../lib/dates';
 import s from './apply.module.css';
 import { useT } from '../../i18n';
@@ -120,7 +119,6 @@ export function Breakdown({ q, deductions, topUp, viewer }) {
 export default function CalculatorPanel({ q, amount, tenor, topUp, hasPayslip = true, deductions }) {
   const t = useT();
   const ready = amount && tenor && hasPayslip;
-  const years = tenor ? Number.parseFloat((tenor / 12).toFixed(2)) : 0;
   return (
     <div>
       <div className="row" style={{ justifyContent: 'space-between', padding: '16px 24px', borderBottom: '1px solid var(--line-2)' }}>
@@ -155,7 +153,7 @@ export default function CalculatorPanel({ q, amount, tenor, topUp, hasPayslip = 
               <div className={s.line}><span>{t('Total interest')}</span><b>{formatNumber(q.totalInterest)}</b></div>
               <div className={s.line}><span>{t('Total to repay')}</span><b>{formatNumber(q.totalRepayable)}</b></div>
               <div className={s.line}><span>{topUp ? t('Processing fee ({rate}, top-up)', { rate: pct(q.rates.processingFeeBps) }) : t('Processing fee ({rate})', { rate: pct(q.rates.processingFeeBps) })}</span><b>{formatNumber(q.processingFee)}</b></div>
-              <div className={s.line}><span>{t(plural(years, 'Insurance ({rate} × {n} year)', 'Insurance ({rate} × {n} years)'), { rate: pct(q.rates.insuranceBps), n: years })}</span><b>{formatNumber(q.insuranceFee)}</b></div>
+              <div className={s.line}><span>{t("Insurance ({rate} once, 12 months' cover)", { rate: pct(q.rates.insuranceBps) })}</span><b>{formatNumber(q.insuranceFee)}</b></div>
               {q.firstDueDate && <div className={s.line}><span>{t('First instalment')}</span><b>{formatDay(q.firstDueDate)}</b></div>}
             </div>
           </>
