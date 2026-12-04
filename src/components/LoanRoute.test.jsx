@@ -15,7 +15,7 @@ describe('loan route with the People and Culture stage', () => {
       ['Credit Analyst', 'done'],
       ['People and Culture', 'now'],
       ['CEO', ''],
-      ['Disbursed', ''],
+      ['Disbursement', ''],
     ]);
   });
 
@@ -29,11 +29,25 @@ describe('loan route with the People and Culture stage', () => {
   });
 });
 
-// D-112: after final approval the loan is in the Disbursement queue.
+// D-112: after final approval the loan waits in the Disbursement queue. The last step reads
+// "Disbursed" only once the loan has been paid out.
 describe('loan route after final approval', () => {
-  it.each(['pending_disbursement', 'pending_booking'])('%s shows "Disbursement" under the current step', (status) => {
+  const last = () => {
+    const items = screen.getAllByRole('listitem');
+    return items[items.length - 1];
+  };
+
+  it.each(['pending_disbursement', 'pending_booking'])('%s: the last step is "Disbursement / Waiting", current', (status) => {
     renderAt('/x', '/x', <LoanRoute app={{ route, status }} />);
-    expect(screen.getByText('Disbursement')).toBeInTheDocument();
-    expect(screen.queryByText('With OPS')).toBeNull();
+    expect(last()).toHaveTextContent(/^DisbursementWaiting$/);
+    expect(last()).toHaveAttribute('aria-current', 'step');
+    expect(screen.queryByText('Disbursed')).toBeNull();
+  });
+
+  it('disbursed: the last step is "Disbursed / Done"', () => {
+    renderAt('/x', '/x', <LoanRoute app={{ route, status: 'disbursed' }} />);
+    expect(last()).toHaveTextContent(/^DisbursedDone$/);
+    expect(last()).not.toHaveAttribute('aria-current');
+    expect(routeSteps({ route, status: 'disbursed' }).at(-1)).toMatchObject({ label: 'Disbursed', cls: 'done' });
   });
 });

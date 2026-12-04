@@ -3,6 +3,13 @@
 
 
 
+
+## Unreleased – tracker's last step
+
+- The last step of the loan tracker reads "Disbursement" while the loan waits to be paid out, with "Waiting" under it, and "Disbursed" / "Done" only once the loan is disbursed. It no longer reads "Disbursed" next to the "Waiting for disbursement" status.
+- Swahili:
+  - "Disbursement" is "Malipo ya mkopo".
+  - "Disbursed" is "Umelipwa". This also changes the status chip and the Disbursement tab.
 ## Unreleased – plainer wording
 
 Text only: no status, code or data changes, so applications in progress are unaffected.

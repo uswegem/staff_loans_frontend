@@ -221,6 +221,6 @@ export async function disburse(browser, ref, transactionRef, { staffNo = 'LFB031
   await dialog.getByLabel('Transaction reference').fill(transactionRef);
   await dialog.getByLabel('Comment').fill('Paid to the staff account.');
   await dialog.getByRole('button', { name: 'Mark as disbursed' }).click();
-  await expect(page.getByText(`${ref} disbursed. Journey complete.`)).toBeVisible();
+  await expect(page.getByText(`${ref} marked as disbursed.`)).toBeVisible();
   await page.context().close();
 }
