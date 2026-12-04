@@ -21,7 +21,8 @@ export function routeSteps({ route, status, closedAtStage }) {
     { key: 'submit', label: translate('Signed and submitted') },
     ...(route?.stages || []).map((k, i) => ({ key: k, label: translate(route.stageLabels?.[i] || k) })),
     ...(revised ? [{ key: 'reaccept', label: translate('Accept revised terms') }] : []),
-    { key: 'disburse', label: translate('Disbursed') },
+    // "Disbursed" only once the money is out; until then the step is "Disbursement".
+    { key: 'disburse', label: translate(status === 'disbursed' ? 'Disbursed' : 'Disbursement') },
   ];
   const idxOf = (k) => steps.findIndex((x) => x.key === k);
   const nowIdx = {
@@ -51,8 +52,8 @@ export default function LoanRoute({ app, compact }) {
   const steps = routeSteps(app);
   const sub = (st) => {
     if (st.cls === 'now') {
-      // D-112: after final approval the loan is in the Disbursement queue.
-      if (st.key === 'disburse') return t('Disbursement');
+      // D-112: after final approval the loan waits in the Disbursement queue.
+      if (st.key === 'disburse') return t('Waiting');
       if (st.key === 'reaccept') return t('Your action');
       if (st.key === 'submit') return t('Draft');
       return hoursLeft(app.stageDueAt) || t('In progress');
